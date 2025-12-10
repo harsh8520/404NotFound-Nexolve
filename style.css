@@ -1,0 +1,26 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+form {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  width: -moz-fit-content;
+  width: fit-content;
+  gap: 1rem;
+}
+form select {
+  padding: 0.5rem;
+}
+form #citySelect {
+  pointer-events: none;
+}/*# sourceMappingURL=style.css.map */

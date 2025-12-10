@@ -1,0 +1,99 @@
+accommodation_options
+: 
+Array(3)
+0
+: {stay_type: 'Moderate (Normal)', recommendation: 'Hotel Shompen', description: 'Well-located near Aberdeen Bazaar, offering clean,… essential services. A reliable mid-range choice.', average_price: 'INR 3000 - 4500 per night'
+}
+1
+: {stay_type: 'Moderate (Normal)', recommendation: 'Gajendra Resort', description: 'Offers decent amenities and is often slightly quieter, providing good value for a solo traveler.', average_price: 'INR 2500 - 3500 per night'
+}
+2
+: {stay_type: 'Moderate (Normal)', recommendation: 'Andaman Residency (or similar mid-range guesthouse)', description: 'Standard guesthouses offer basic comforts, AC room…and often better access to local transport links.', average_price: 'INR 2000 - 3000 per night'
+}
+length
+: 3
+[
+    [Prototype
+    ]
+]
+: 
+Array(0)
+destination
+: "Port Blair, Andaman and Nicobar Islands"
+duration
+: "3 Days / 2 Nights (2025-12-10 to 2025-12-12)"
+food_recommendations
+: 
+Array(3)
+0
+: {dish: 'South Indian Thali/Meals', restaurant: 'Annapurna Cafeteria', food_type: 'Veg', description: 'Highly rated, long-standing pure vegetarian restau…ndian cuisine. Excellent for breakfast and lunch.', average_price: 'INR 300 - 500 per meal'
+}
+1
+: {dish: 'Standard North Indian Cuisine (Paneer, Dal)', restaurant: 'Icy Spicy', food_type: 'Veg', description: 'Popular restaurant offering a wide range of vegetarian snacks, sweets, and main course dishes.', average_price: 'INR 400 - 650 per meal'
+}
+2
+: {dish: 'Veg Indian & Chinese Dishes', restaurant: 'Gagan Restaurant (in Hotel Gagan)', food_type: 'Veg', description: 'Reliable option for hygienically prepared Indian, Tandoori, and Chinese vegetarian fare.', average_price: 'INR 350 - 550 per meal'
+}
+length
+: 3
+[
+    [Prototype
+    ]
+]
+: 
+Array(0)
+must_do_activities
+: 
+Array(3)
+0
+: {activity: 'Cellular Jail Light and Sound Show', description: 'A powerful narration of the history of the island …reedom fighters. Essential for cultural interest.', interest: 'Cultural/Historical', average_price: 'INR 50'
+}
+1
+: {activity: 'Explore Aberdeen Bazaar', description: 'The heart of Port Blair, perfect for observing loc… affordable souvenirs (shells, wooden artifacts).', interest: 'Cultural/Local Life', average_price: 'Free (Shopping costs variable)'
+}
+2
+: {activity: 'Take a Nature Walk on Ross Island', description: "Spend time exploring the ruins; the island's uniqu…ly photographic and peaceful for a solo traveler.", interest: 'Cultural/Relaxation', average_price: 'Included in Ferry Fee'
+}
+length
+: 3
+[
+    [Prototype
+    ]
+]
+: 
+Array(0)
+places_to_visit
+: 
+(5) [
+    {…
+    },
+    {…
+    },
+    {…
+    },
+    {…
+    },
+    {…
+    }
+]
+travel_logistics
+: 
+(3) [
+    {…
+    },
+    {…
+    },
+    {…
+    }
+]
+traveler_profile
+: "Solo, Vegetarian, Cultural Interest, Moderate Stay"
+trip_summary
+: {focus: 'History, colonial architecture, and local tribal c… within Port Blair and nearby historical islands.', estimated_solo_budget_per_day: 'INR 3500 - 5500 (Excluding major flights, including food, moderate stay, and local transport)'
+}
+[
+    [Prototype
+    ]
+]
+: 
+Object

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <form class="inputForm">
+        <select name="state" id="stateSelect" required>
+        </select>
+
+        <select name="cities" id="citySelect" required>
+            
+        </select>
+
+        <div class="from-to-date">
+            <label>Enter Start and end Date - </label>
+            <input type="date" class="start-date" required>
+            <input type="date" class="end-date" required>
+        </div>
+
+        <select id="reason-to-stay" required>
+            <option value="Cultural" selected>Cultural</option>
+            <option value="Religious">Religious</option>
+            <option value="Resort Stay">Resort Stay</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Peace">Peace</option>
+        </select>
+
+        <select id="travel-alone-or-grp" required>
+            <option value="Solo" selected>Solo</option>
+            <option value="Friends" >Friends</option>
+            <option value="Family" >Family</option>
+            <option value="Couple" >Couple</option>
+        </select>
+
+        <select id="type-of-stay" required>
+            <option value="Premium" >Premium</option>
+            <option value="Normal" selected>Normal</option>
+            <option value="Low Budget" >Low Budget</option>
+        </select>
+
+        <select id="food-preferance">
+            <option value="Veg" selected>Veg</option>
+            <option value="Non-Veg">Non-Veg</option>
+            <option value="Both">Both</option>
+        </select>
+
+        <input type="submit" value="Enter">
+    </form>
+
+    <p class="output-para">
+
+    </p>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
