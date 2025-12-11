@@ -114,11 +114,7 @@ document.querySelector('.inputForm').addEventListener('submit', async (e) => {
     try {
         let plan = JSON.parse(rawData)
         let para = document.querySelector('.output-para')
-        let s =''
-        plan.places_to_visit.forEach((place)=>{
-            s += place.name
-        })
-        para.innerHTML = s
+        para.innerHTML = `<pre>${JSON.stringify(plan, null, 4)}</pre>`
     }catch(e) {
         console.log("Error : ",e);
     }
