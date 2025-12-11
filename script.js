@@ -1,134 +1,153 @@
-let states = null
+let states = null;
 
-let itenary = {
-    
-}
+let itenary = {};
+
 
 async function fetchStateCities() {
-    const fetchStates = await fetch('data/statesCities.json')
-    states = await fetchStates.json()
+    const res = await fetch('data/statesCities.json');
+    states = await res.json();
 }
 
 async function initState(selectedState) {
-    await fetchStateCities()
-    let sortedStates = Object.keys(states).sort()
-    itenary.destination_state = sortedStates[0]
-    let s = ''
+    await fetchStateCities();
+    const sortedStates = Object.keys(states).sort();
 
-    sortedStates.forEach((key) => {
-        s += `<option value="${key}">${key}</option>`
-    })
+    itenary.destination_state = sortedStates[0];
 
-    selectedState.innerHTML = s
+    selectedState.innerHTML = sortedStates
+        .map(s => `<option value="${s}">${s}</option>`)
+        .join("");
 }
 
-
 function handleStates() {
-    let selectedState = document.querySelector('#stateSelect')
-    initState(selectedState)
+    const stateSelect = document.querySelector('#stateSelect');
+    initState(stateSelect);
 
-    selectedState.addEventListener('click', (e) => {
-        let state = e.target.value
-        handleCities(state)
-        itenary.destination_state = state
-    })
+    stateSelect.addEventListener('change', (e) => {
+        const state = e.target.value;
+        handleCities(state);
+        itenary.destination_state = state;
+    });
 }
 
 function handleCities(state) {
-    let cityList = document.querySelector('#citySelect')
-    cityList.style.pointerEvents = 'all'
-    let sortedCity = [...states[state]].sort()
-    let s = ''
+    const citySelect = document.querySelector('#citySelect');
+    citySelect.style.pointerEvents = 'all';
 
-    sortedCity.forEach((city) => {
-        s += `<option value="${city}">${city}</option>`
-    })
+    const sortedCity = [...states[state]].sort();
 
-    cityList.innerHTML = s
+    citySelect.innerHTML = sortedCity
+        .map(c => `<option value="${c}">${c}</option>`)
+        .join("");
 
-    itenary.destination_city = sortedCity[0]
+    itenary.destination_city = sortedCity[0];
 
-    cityList.addEventListener('change', (e) => {
-        itenary.destination_city = e.target.value
-    })
+    citySelect.addEventListener('change', e => {
+        itenary.destination_city = e.target.value;
+    });
 }
 
 function handleDates() {
-    let startDate = document.querySelector('.start-date')
-    let endDate = document.querySelector('.end-date')
-
-    startDate.addEventListener('change', (e) => {
-        itenary.start_date = e.target.value
-    })
-    endDate.addEventListener('change', (e) => {
-        itenary.end_date = e.target.value
-    })
+    document.querySelector('.start-date').addEventListener('change', e => {
+        itenary.start_date = e.target.value;
+    });
+    document.querySelector('.end-date').addEventListener('change', e => {
+        itenary.end_date = e.target.value;
+    });
 }
 
 function handleReasonToTravel() {
-    let reasonToStay = document.querySelector('#reason-to-stay')
-    itenary.reason_for_stay = reasonToStay.value
+    const reason = document.querySelector('#reason-to-stay');
+    itenary.reason_for_stay = reason.value;
 
-    reasonToStay.addEventListener('change', (e) => {
-        itenary.reason_for_stay = e.target.value
-    })
+    reason.addEventListener('change', e => {
+        itenary.reason_for_stay = e.target.value;
+    });
 }
 
 function handleAloneOrGroup() {
-    let aloneOrGroup = document.querySelector('#travel-alone-or-grp')
-    itenary.travel_group = aloneOrGroup.value
-    aloneOrGroup.addEventListener('change', (e) => {
-        itenary.travel_group = e.target.value
-    })
+    const grp = document.querySelector('#travel-alone-or-grp');
+    itenary.travel_group = grp.value;
+
+    grp.addEventListener('change', e => {
+        itenary.travel_group = e.target.value;
+    });
 }
 
 function handleStayType() {
-    let stayType = document.querySelector('#type-of-stay')
-    itenary.stay_type = stayType.value
+    const stay = document.querySelector('#type-of-stay');
+    itenary.stay_type = stay.value;
 
-    stayType.addEventListener('change', (e) => {
-        itenary.stay_type = e.target.value
-    })
+    stay.addEventListener('change', e => {
+        itenary.stay_type = e.target.value;
+    });
 }
 
 function handleFoodPreferance() {
-    let foodPreference = document.querySelector("#food-preferance")
-    itenary.food_preference = foodPreference.value
+    const food = document.querySelector("#food-preferance");
+    itenary.food_preference = food.value;
 
-    foodPreference.addEventListener('change', (e) => {
-        itenary.food_preference = e.target.value
-    })
+    food.addEventListener('change', e => {
+        itenary.food_preference = e.target.value;
+    });
 }
 
-handleFoodPreferance()
-handleStayType()
-handleAloneOrGroup()
-handleReasonToTravel()
-handleDates()
-handleStates()
+handleFoodPreferance();
+handleStayType();
+handleAloneOrGroup();
+handleReasonToTravel();
+handleDates();
+handleStates();
 
-document.querySelector('.inputForm').addEventListener('submit', async (e) => {
-    e.preventDefault()
-    console.log("Data Loading.. PLease wait");
-    const rawData = await fetchItenary(itenary)
-    try {
-        let plan = JSON.parse(rawData)
-        let para = document.querySelector('.output-para')
-        para.innerHTML = `<pre>${JSON.stringify(plan, null, 4)}</pre>`
-    }catch(e) {
-        console.log("Error : ",e);
-    }
-    
-})
+function disableUI() {
+    document.querySelectorAll("select, input, button").forEach(el => {
+        el.disabled = true;
+    });
+}
+
+function enableUI() {
+    document.querySelectorAll("select, input, button").forEach(el => {
+        el.disabled = false;
+    });
+}
 
 async function fetchItenary(userData) {
-    const fetchItenary = await fetch('http://127.0.0.1:5000/plan',
-        {
-            method: "POST",
-            headers: { 'Content-Type': "application/json" },
-            body: JSON.stringify(userData)
-        }
-    )
-    const data = await fetchItenary.json()
-    return data.plan
+    const res = await fetch('http://127.0.0.1:5000/plan', {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(userData)
+    });
+
+    const data = await res.json();
+    return data.plan;
 }
+
+document.querySelector("#continueBtn").addEventListener("click", async () => {
+    console.log("Fetching itinerary…");
+
+    const btn = document.querySelector("#continueBtn");
+    btn.textContent = "Loading…";
+
+    disableUI();
+
+    try {
+        const rawResponse = await fetchItenary(itenary);
+        let parsed = JSON.parse(rawResponse);
+
+        console.log("FINAL API RESPONSE OBJECT:");
+        console.log(parsed);
+
+    } catch (err) {
+        console.error("Error:", err);
+    }
+
+    btn.textContent = "CONTINUE";
+    enableUI();
+});
+
+
+document.querySelector("#clearBtn").addEventListener("click", () => {
+    document.querySelector("#tripForm").reset();
+    itenary = {};
+    console.log("Form cleared!");
+});
